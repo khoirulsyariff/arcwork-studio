@@ -16,17 +16,47 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wrap{max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
 
-/* page transition curtain */
-.curtain{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:var(--blue);color:#fff;pointer-events:none;transform:translateY(-100%)}
-.js .curtain{animation:cout .95s .05s var(--ease) both}
-.curtain .mk{width:58px;height:58px}
-.js .curtain .mk{animation:cmk .7s var(--ease) both}
-@keyframes cout{from{transform:none}to{transform:translateY(-100%)}}
-@keyframes cmk{from{opacity:1;transform:none}to{opacity:0;transform:scale(.7) rotate(-20deg)}}
-.curtain.cover{animation:none;transform:translateY(100%);transition:transform .55s var(--ease)}
+/* page transition & first-load Arc logo portal (driven by the yellow sun dot) */
+.curtain{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:var(--blue);pointer-events:none}
+.curtain.play{background:transparent}
+.curtain .portal{position:absolute;inset:0;width:100%;height:100%;display:block}
+.curtain .hole,.curtain .hole-ring{transform-origin:50px 50px;transform:scale(0)}
+.js .curtain.play .hole{animation:dotPortal .76s .88s cubic-bezier(.74,0,.16,1) forwards}
+.js .curtain.play .hole-ring{animation:dotRing .76s .88s cubic-bezier(.74,0,.16,1) forwards}
+@keyframes dotPortal{0%{transform:scale(0)}100%{transform:scale(96)}}
+@keyframes dotRing{0%{transform:scale(0);opacity:1}75%{opacity:1}100%{transform:scale(98);opacity:0}}
+.curtain .stage{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px;color:#fff}
+.curtain .logo-svg{width:92px;height:92px;overflow:visible}
+.curtain .arch-body{clip-path:inset(100% 0 0 0)}
+.js .curtain.play .arch-body{animation:archRise .58s .08s var(--ease) forwards}
+@keyframes archRise{to{clip-path:inset(0 0 0 0)}}
+.curtain .sun-orbit{transform-origin:50px 50px;transform:rotate(-112deg)}
+.js .curtain.play .sun-orbit{animation:sunOrbit .78s .04s cubic-bezier(.22,1,.32,1) forwards}
+@keyframes sunOrbit{0%{transform:rotate(-112deg)}78%{transform:rotate(7deg)}100%{transform:rotate(0deg)}}
+.curtain .sun-dot{transform-origin:65.9px 24.56px;transform:scale(0)}
+.js .curtain.play .sun-dot{animation:sunPop .42s .02s var(--spring) forwards,sunBurst .36s .82s var(--ease) forwards}
+@keyframes sunPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes sunBurst{0%{transform:scale(1)}45%{transform:scale(1.45)}100%{transform:scale(0)}}
+.curtain .sun-ping{transform-origin:65.9px 24.56px;transform:scale(.8);opacity:0}
+.js .curtain.play .sun-ping{animation:sunPing .55s .62s var(--ease) forwards}
+@keyframes sunPing{0%{transform:scale(.9);opacity:.95}100%{transform:scale(3.1);opacity:0}}
+.curtain .brand-tag{overflow:hidden;font:600 13px/1.2 var(--display);font-stretch:120%;letter-spacing:.04em;text-transform:lowercase;color:rgba(255,255,255,.9)}
+.curtain .brand-tag span{display:block;transform:translateY(115%)}
+.js .curtain.play .brand-tag span{animation:tagUp .5s .24s var(--ease) forwards,tagOut .28s .8s var(--ease) forwards}
+@keyframes tagUp{to{transform:none}}
+@keyframes tagOut{to{opacity:0;transform:translateY(-80%)}}
+.js .curtain.play .logo-svg{animation:logoZoom .62s .86s cubic-bezier(.74,0,.16,1) forwards}
+@keyframes logoZoom{0%{transform:scale(1);opacity:1}55%{opacity:1}100%{transform:scale(2.8);opacity:0}}
+.curtain.done{visibility:hidden}
+/* exit cover when clicking internal links */
+.curtain.cover{visibility:visible;background:var(--blue);transform:translateY(100%);transition:transform .5s var(--ease)}
+.curtain.cover .portal,.curtain.cover .brand-tag,.curtain.cover .sun-ping{display:none}
+.curtain.cover .logo-svg{animation:none;opacity:0;transform:scale(.72);transition:opacity .28s .18s,transform .48s .18s var(--spring)}
+.curtain.cover .arch-body{clip-path:none}
+.curtain.cover .sun-orbit{transform:none}
+.curtain.cover .sun-dot{transform:none}
 .curtain.cover.go{transform:none}
-.curtain.cover .mk{animation:none;opacity:0;transform:scale(.7);transition:opacity .3s .25s,transform .5s .25s var(--spring)}
-.curtain.cover.go .mk{opacity:1;transform:none}
+.curtain.cover.go .logo-svg{opacity:1;transform:none}
 
 /* top bar: white on the blue hero, frosted white once you scroll past it */
 .top{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
@@ -86,7 +116,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .hero .lede{margin-top:30px;max-width:540px;font-size:17px;line-height:28px;color:rgba(255,255,255,.8);text-wrap:pretty}
 .hero .byline{margin-top:26px;font-size:13px;color:rgba(255,255,255,.7)}
 .hero .byline b{font-weight:500;color:#fff}
-.hero .w>span{--d:380ms}
+.hero .w>span{--d:960ms}
 
 /* words rise one by one */
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
@@ -97,7 +127,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 /* reveal on scroll */
 .js [data-r]{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0)*80ms + var(--d,0ms))}
 .js [data-r].in{opacity:1;transform:none}
-.hero [data-r]{--d:620ms}
+.hero [data-r]{--d:1120ms}
 
 /* tilted marquee */
 .marq{position:relative;z-index:2;overflow:hidden;margin:-34px -2% 0;padding:20px 0;background:var(--sun);color:var(--ink);transform:rotate(-1.6deg);box-shadow:0 18px 40px -22px rgba(13,18,51,.45)}
@@ -202,7 +232,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .reach{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:44px;font-size:14px;color:rgba(255,255,255,.68)}
 .reach a{color:#fff;border-bottom:1px solid rgba(255,255,255,.35);transition:border-color .25s}
 .reach a:hover{border-color:var(--sun)}
-.sunball{position:absolute;z-index:-1;right:-150px;top:-170px;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle at 34% 34%,#ffd4a6,var(--sun) 52%,#f39a45);transform:translate(var(--sx,0px),var(--sy,0px));transition:transform 1.4s var(--ease);animation:breathe 7s ease-in-out infinite}
+.sunball{position:absolute;z-index:-1;right:-170px;bottom:-210px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle at 34% 34%,#ffd4a6,var(--sun) 52%,#f39a45);transform:translate(var(--sx,0px),var(--sy,0px));transition:transform 1.4s var(--ease);animation:breathe 7s ease-in-out infinite}
 @keyframes breathe{50%{scale:1.05}}
 .cta-arc{position:absolute;z-index:-1;left:-4%;bottom:-46%;width:min(640px,62vw);height:auto;overflow:visible}
 .cta-arc path{fill:none;stroke:#fff;stroke-opacity:.22;stroke-width:.3}
@@ -353,7 +383,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   .qb{font-size:17px}
   .qa-a p{padding-right:0}
   .cta{padding:108px 0 96px}
-  .sunball{width:280px;height:280px;right:-110px;top:-110px}
+  .sunball{width:260px;height:260px;right:-100px;bottom:-120px}
   .stat{grid-template-columns:1fr;gap:12px;padding:28px}
   .next{padding:30px 26px}
   .fbar{justify-content:center;text-align:center}

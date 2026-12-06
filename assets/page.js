@@ -19,37 +19,75 @@
     el.outerHTML = `<svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><g>${orbit}<circle cx="65.9" cy="24.56" r="14.5" fill="#000"/></g></mask></defs><path fill="currentColor" d="${FULL}" mask="url(#${id})"/><g>${orbit}<circle cx="65.9" cy="24.56" r="12" fill="#ffb36b"/></g></svg>`;
   });
 
-  /* 2. Page transition curtain */
+  /* 2. First-load Arc logo portal & page transition curtain */
   const curtain = document.querySelector('.curtain');
-  if (curtain && !still) {
-    addEventListener('pageshow', (e) => {
-      if (e.persisted) {
-        curtain.classList.remove('cover', 'go');
-      }
-    });
-    document.addEventListener('click', (e) => {
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      const a = e.target.closest('a[href]');
-      if (!a) return;
-      if (a.target === '_blank' || a.hasAttribute('download')) return;
-      const href = a.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
-      let url;
-      try {
-        url = new URL(a.href, location.href);
-      } catch {
-        return;
-      }
-      if (url.origin !== location.origin) return;
-      if (url.pathname === location.pathname && url.hash) return;
-      e.preventDefault();
-      curtain.classList.add('cover');
-      curtain.offsetHeight; // force reflow
-      curtain.classList.add('go');
-      setTimeout(() => {
-        location.href = url.href;
-      }, 520);
-    });
+  if (curtain) {
+    if (still) {
+      curtain.classList.add('done');
+    } else {
+      curtain.innerHTML = `
+        <svg class="portal" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <mask id="arc-portal" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+              <rect width="100" height="100" fill="#fff"/>
+              <circle class="hole" cx="50" cy="50" r="1" fill="#000"/>
+            </mask>
+          </defs>
+          <rect width="100" height="100" fill="#2340ff" mask="url(#arc-portal)"/>
+          <circle class="hole-ring" cx="50" cy="50" r="1" fill="none" stroke="#ffb36b" stroke-width="0.32"/>
+        </svg>
+        <div class="stage">
+          <svg class="logo-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <mask id="arc-intro-mk" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+                <rect width="100" height="100" fill="#fff"/>
+                <g class="sun-orbit"><circle class="sun-dot" cx="65.9" cy="24.56" r="14.5" fill="#000"/></g>
+              </mask>
+            </defs>
+            <path class="arch-body" fill="#fff" d="${FULL}" mask="url(#arc-intro-mk)"/>
+            <circle class="sun-ping" cx="65.9" cy="24.56" r="12" fill="none" stroke="#ffb36b" stroke-width="2.4"/>
+            <g class="sun-orbit"><circle class="sun-dot" cx="65.9" cy="24.56" r="12" fill="#ffb36b"/></g>
+          </svg>
+          <span class="brand-tag"><span>arcwork.studio</span></span>
+        </div>`;
+
+      // Start portal animation immediately
+      requestAnimationFrame(() => curtain.classList.add('play'));
+      const finishIntro = setTimeout(() => curtain.classList.add('done'), 1700);
+
+      addEventListener('pageshow', (e) => {
+        if (e.persisted) {
+          curtain.classList.remove('cover', 'go', 'play');
+          curtain.classList.add('done');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const a = e.target.closest('a[href]');
+        if (!a) return;
+        if (a.target === '_blank' || a.hasAttribute('download')) return;
+        const href = a.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+        let url;
+        try {
+          url = new URL(a.href, location.href);
+        } catch {
+          return;
+        }
+        if (url.origin !== location.origin) return;
+        if (url.pathname === location.pathname && url.hash) return;
+        e.preventDefault();
+        clearTimeout(finishIntro);
+        curtain.classList.remove('done', 'play');
+        curtain.classList.add('cover');
+        curtain.offsetHeight; // force reflow
+        curtain.classList.add('go');
+        setTimeout(() => {
+          location.href = url.href;
+        }, 500);
+      });
+    }
   }
 
   /* 3. Top bar adaptive dark mode + scroll progress */
@@ -141,13 +179,13 @@
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < innerHeight) {
             entry.target.classList.add('in');
             io.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px -2% 0px' }
     );
     revealTargets.forEach((el) => {
       if (el.closest('.hero')) {

@@ -250,37 +250,43 @@ html:not(.wait) .hero>*{animation:rise .9s .9s var(--ease) both}
 html:not(.wait) .hero>:nth-child(2){animation-delay:.98s}
 html:not(.wait) .hero>:nth-child(3){animation-delay:1.06s}
 @keyframes rise{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
-/* first-load Arc logo portal intro */
+/* first-load Arc logo portal intro (driven by the yellow sun dot) */
 .intro{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:#2340ff;pointer-events:none}
 .intro.play{background:transparent}
 .intro .portal{position:absolute;inset:0;width:100%;height:100%;display:block}
-.intro .hole{transform-box:view-box;transform-origin:50px 58px;transform:scale(0)}
-.intro.play .hole{animation:archOpen .78s .72s cubic-bezier(.72,0,.18,1) forwards}
-@keyframes archOpen{0%{transform:scale(0)}100%{transform:scale(24)}}
-.intro .istage{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:16px;color:#fff}
-.intro .logo-svg{width:84px;height:84px;overflow:visible}
+.intro .hole,.intro .hole-ring{transform-origin:50px 50px;transform:scale(0)}
+.intro.play .hole{animation:dotPortal .76s .88s cubic-bezier(.74,0,.16,1) forwards}
+.intro.play .hole-ring{animation:dotRing .76s .88s cubic-bezier(.74,0,.16,1) forwards}
+@keyframes dotPortal{0%{transform:scale(0)}100%{transform:scale(96)}}
+@keyframes dotRing{0%{transform:scale(0);opacity:1}75%{opacity:1}100%{transform:scale(98);opacity:0}}
+.intro .istage{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px;color:#fff}
+.intro .logo-svg{width:92px;height:92px;overflow:visible}
 .intro .arch-body{clip-path:inset(100% 0 0 0)}
-.intro.play .arch-body{animation:archRise .58s .04s var(--ease) forwards}
+.intro.play .arch-body{animation:archRise .58s .08s var(--ease) forwards}
 @keyframes archRise{to{clip-path:inset(0 0 0 0)}}
-.intro .sun-wrap{transform-origin:50px 50px;transform:rotate(-98deg)}
-.intro.play .sun-wrap{animation:sunSweep .72s .1s var(--ease) forwards}
-@keyframes sunSweep{to{transform:rotate(0deg)}}
-.intro .sun-dot{transform-box:fill-box;transform-origin:center;transform:scale(0)}
-.intro.play .sun-dot{animation:sunPop .5s .08s var(--spring) forwards}
-@keyframes sunPop{to{transform:scale(1)}}
-.intro .brand-tag{overflow:hidden;font:600 13px/1.2 var(--display);font-stretch:120%;letter-spacing:.04em;text-transform:lowercase;color:rgba(255,255,255,.88)}
+.intro .sun-orbit{transform-origin:50px 50px;transform:rotate(-112deg)}
+.intro.play .sun-orbit{animation:sunOrbit .78s .04s cubic-bezier(.22,1,.32,1) forwards}
+@keyframes sunOrbit{0%{transform:rotate(-112deg)}78%{transform:rotate(7deg)}100%{transform:rotate(0deg)}}
+.intro .sun-dot{transform-origin:65.9px 24.56px;transform:scale(0)}
+.intro.play .sun-dot{animation:sunPop .42s .02s var(--spring) forwards,sunBurst .36s .82s var(--ease) forwards}
+@keyframes sunPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes sunBurst{0%{transform:scale(1)}45%{transform:scale(1.45)}100%{transform:scale(0)}}
+.intro .sun-ping{transform-origin:65.9px 24.56px;transform:scale(.8);opacity:0}
+.intro.play .sun-ping{animation:sunPing .55s .62s var(--ease) forwards}
+@keyframes sunPing{0%{transform:scale(.9);opacity:.95}100%{transform:scale(3.1);opacity:0}}
+.intro .brand-tag{overflow:hidden;font:600 13px/1.2 var(--display);font-stretch:120%;letter-spacing:.04em;text-transform:lowercase;color:rgba(255,255,255,.9)}
 .intro .brand-tag span{display:block;transform:translateY(115%)}
-.intro.play .brand-tag span{animation:tagUp .52s .22s var(--ease) forwards,tagOut .28s .66s var(--ease) forwards}
+.intro.play .brand-tag span{animation:tagUp .5s .24s var(--ease) forwards,tagOut .28s .8s var(--ease) forwards}
 @keyframes tagUp{to{transform:none}}
 @keyframes tagOut{to{opacity:0;transform:translateY(-80%)}}
-.intro.play .logo-svg{animation:logoZoom .68s .72s cubic-bezier(.72,0,.18,1) forwards}
-@keyframes logoZoom{0%{transform:scale(1);opacity:1}65%{opacity:1}100%{transform:scale(3.4);opacity:0}}
+.intro.play .logo-svg{animation:logoZoom .62s .86s cubic-bezier(.74,0,.16,1) forwards}
+@keyframes logoZoom{0%{transform:scale(1);opacity:1}55%{opacity:1}100%{transform:scale(2.8);opacity:0}}
 .intro.done{visibility:hidden}
 .intro.cover{visibility:visible;background:#2340ff;transform:translateY(100%);transition:transform .5s var(--ease)}
-.intro.cover .portal,.intro.cover .brand-tag{display:none}
+.intro.cover .portal,.intro.cover .brand-tag,.intro.cover .sun-ping{display:none}
 .intro.cover .logo-svg{animation:none;opacity:0;transform:scale(.72);transition:opacity .28s .18s,transform .48s .18s var(--spring)}
 .intro.cover .arch-body{clip-path:none}
-.intro.cover .sun-wrap{transform:none}
+.intro.cover .sun-orbit{transform:none}
 .intro.cover .sun-dot{transform:none}
 .intro.cover.go{transform:none}
 .intro.cover.go .logo-svg{opacity:1;transform:none}
@@ -292,21 +298,23 @@ html:not(.wait) .hero>:nth-child(3){animation-delay:1.06s}
     <defs>
       <mask id="home-portal" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
         <rect width="100" height="100" fill="#fff"/>
-        <path class="hole" fill="#000" d="M32 96V50A18 18 0 0 1 68 50V96Z"/>
+        <circle class="hole" cx="50" cy="50" r="1" fill="#000"/>
       </mask>
     </defs>
     <rect width="100" height="100" fill="#2340ff" mask="url(#home-portal)"/>
+    <circle class="hole-ring" cx="50" cy="50" r="1" fill="none" stroke="#ffb36b" stroke-width="0.32"/>
   </svg>
   <div class="istage">
     <svg class="logo-svg" viewBox="0 0 100 100">
       <defs>
         <mask id="home-intro-mk" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
           <rect width="100" height="100" fill="#fff"/>
-          <g class="sun-wrap"><circle class="sun-dot" cx="65.9" cy="24.56" r="14.5" fill="#000"/></g>
+          <g class="sun-orbit"><circle class="sun-dot" cx="65.9" cy="24.56" r="14.5" fill="#000"/></g>
         </mask>
       </defs>
       <path class="arch-body" fill="#fff" d="M8 96V50A42 42 0 0 1 92 50V96H68V50A18 18 0 0 0 32 50V96Z" mask="url(#home-intro-mk)"/>
-      <g class="sun-wrap"><circle class="sun-dot" cx="65.9" cy="24.56" r="12" fill="#ffb36b"/></g>
+      <circle class="sun-ping" cx="65.9" cy="24.56" r="12" fill="none" stroke="#ffb36b" stroke-width="2.4"/>
+      <g class="sun-orbit"><circle class="sun-dot" cx="65.9" cy="24.56" r="12" fill="#ffb36b"/></g>
     </svg>
     <span class="brand-tag"><span>arcwork.studio</span></span>
   </div>
@@ -415,7 +423,7 @@ if(intro){
   if(still){intro.classList.add('done')}
   else{
     requestAnimationFrame(()=>intro.classList.add('play'));
-    const doneT=setTimeout(()=>intro.classList.add('done'),1550);
+    const doneT=setTimeout(()=>intro.classList.add('done'),1700);
     addEventListener('pageshow',e=>{if(e.persisted){intro.classList.remove('cover','go','play');intro.classList.add('done')}});
     document.addEventListener('click',e=>{
       if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
