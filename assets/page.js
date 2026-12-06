@@ -450,8 +450,7 @@
     dock.setAttribute('aria-label', 'Quick navigation');
     dock.innerHTML = `
       <div class="mdock-seg">
-        <a class="mdock-ic" href="./" aria-label="Home gallery"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="5.4" height="7.4" rx="1.4"/><rect x="8.6" y="2" width="5.4" height="4.4" rx="1.4"/><rect x="2" y="10.6" width="5.4" height="3.4" rx="1.4"/><rect x="8.6" y="7.6" width="5.4" height="6.4" rx="1.4"/></svg></a>
-        <a class="mdock-ic" href="./#plane" aria-label="Plane view"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 4.2v7.6L2.4 13.4V2.6l3.8 1.6Z"/><path d="M9.8 4.2v7.6l3.8 1.6V2.6L9.8 4.2Z"/><path d="M8 5v6"/></svg></a>
+        <a class="mdock-home" href="./" aria-label="arcwork.studio home"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="mk-dock" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><g>${orbit}<circle cx="65.9" cy="24.56" r="14.5" fill="#000"/></g></mask></defs><path fill="currentColor" d="${FULL}" mask="url(#mk-dock)"/><g>${orbit}<circle cx="65.9" cy="24.56" r="12" fill="#ffb36b"/></g></svg></a>
         <span class="mdock-div" aria-hidden="true"></span>
         <nav class="mdock-nav" aria-label="Site">
           <a href="work.html"${active === 'work' ? ' aria-current="page"' : ''}>Work</a>

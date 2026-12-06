@@ -354,9 +354,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 /* mobile floating dock (matches homepage toolbar) */
 .mdock{position:fixed;bottom:24px;left:50%;translate:-50% 0;z-index:70;display:none;align-items:center;gap:8px;max-width:calc(100vw - 20px)}
 .mdock-seg{display:flex;align-items:center;gap:2px;padding:4px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:999px;box-shadow:0 0 0 .5px rgba(0,0,0,.09),0 8px 24px -8px rgba(0,0,0,.22)}
-.mdock-ic{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;color:rgba(0,0,0,.45);flex:none;transition:color .15s,background .15s}
-.mdock-ic:hover,.mdock-ic:focus-visible{color:#000;background:#efefef}
-.mdock-ic svg{width:16px;height:16px}
+.mdock-home{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;color:var(--blue);flex:none;transition:background .15s,transform .15s var(--ease)}
+.mdock-home:hover,.mdock-home:focus-visible{background:#efefef}
+.mdock-home:active{transform:scale(.94)}
+.mdock-home .mk{width:18px;height:18px}
 .mdock-div{width:1px;height:16px;background:rgba(0,0,0,.1);margin:0 4px;flex:none}
 .mdock-nav{display:flex;align-items:center;gap:2px;padding-right:4px}
 .mdock-nav a{display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:-.01em;color:rgba(0,0,0,.58);white-space:nowrap;transition:color .15s,background .15s}

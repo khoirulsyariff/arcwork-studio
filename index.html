@@ -103,7 +103,7 @@ html:not(.wait) .foot>.fstat{animation-delay:.32s}
 .seg button:hover{color:#000}
 .seg button[aria-pressed=true]{background:#efefef;color:#000}
 .seg svg{width:16px;height:16px}
-.seg-div,.seg-nav{display:none}
+.seg-home,.seg-div,.seg-nav{display:none}
 .morebar{display:none;justify-content:center;padding:16px 0 8px}
 .morebtn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:999px;background:#fff;color:#000;font:500 13px/1 var(--sans);letter-spacing:-.01em;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 6px 18px -8px rgba(0,0,0,.16);transition:transform .15s var(--ease),background .15s,box-shadow .15s}
 .morebtn:hover{background:#f7f7f7;box-shadow:0 0 0 1px rgba(0,0,0,.16),0 8px 20px -8px rgba(0,0,0,.2)}
@@ -201,15 +201,25 @@ button.day[aria-pressed=true]{background:#fff;color:#000}
 @media (hover:hover) and (pointer:fine){.client:hover i{background:#111}.you:hover{color:#111}.you:hover span{transform:translateX(3px)}}
 .you:focus-visible{color:#111}
 /* tablet and phone */
+.mstat{display:none;align-items:center;gap:8px;align-self:flex-start;height:28px;padding:0 12px 0 10px;border-radius:999px;background:rgba(35,64,255,.06);color:#2340ff;font:500 12px/1 var(--sans);white-space:nowrap}
+.mstat i{position:relative;flex:none;width:7px;height:7px;border-radius:50%;background:#ffb36b}
+.mstat i::before,.mstat i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#ffb36b;animation:mping 2.4s var(--ease) infinite}
+.mstat i::after{animation-delay:1.2s}
+@keyframes mping{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
 @media (max-width:1023px){
   body{overflow-x:clip}
   .wrap{display:block}
-  .left{position:static;height:auto;overflow:visible;padding-bottom:8px}
-  .foot .fnav{display:none}
+  .left{position:static;height:auto;overflow:visible;padding-bottom:0}
+  .mstat{display:inline-flex}
+  .foot{display:none}
   .right{height:auto!important}
-  .stage{position:static;height:auto;overflow:visible;padding:28px 12px 120px}
+  .stage{position:static;height:auto;overflow:visible;padding:16px 12px 120px}
   .col{transform:none!important}
   .tb{left:50%!important;max-width:calc(100vw - 20px)}
+  .seg button[data-v]{display:none}
+  .seg-home{display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:#efefef;flex:none;transition:transform .15s var(--ease)}
+  .seg-home:active{transform:scale(.94)}
+  .seg-home .mk{width:18px;height:18px}
   .seg-div{display:block;width:1px;height:16px;background:rgba(0,0,0,.1);margin:0 4px;flex:none}
   .seg-nav{display:flex;align-items:center;gap:2px;padding-right:4px}
   .seg-nav a{display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:-.01em;color:rgba(0,0,0,.58);white-space:nowrap;transition:color .15s,background .15s}
@@ -222,7 +232,7 @@ button.day[aria-pressed=true]{background:#fff;color:#000}
   :root{--pad:20px}
   .hd{padding:20px 16px 0 20px}
   .icons{margin-right:4px}
-  .hero{padding:44px 20px 32px;gap:20px}
+  .hero{padding:32px 20px 18px;gap:16px}
   .grid{margin:4px -20px 0;padding:8px 0;border-top:1px dashed var(--div);border-bottom:1px dashed var(--div);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
   .grid ul{display:flex;align-items:center;width:max-content;margin:0;animation:logoMarquee 22s linear infinite;will-change:transform}
   .grid:hover ul,.grid:active ul{animation-play-state:paused}
@@ -251,6 +261,7 @@ button.day[aria-pressed=true]{background:#fff;color:#000}
 }
 @media (prefers-reduced-motion:reduce){
   .card.enter,.hero>*{animation:none!important}
+  .mstat i::before,.mstat i::after{animation:none!important}
   .grid ul{animation:none!important}
   .intro{display:none!important}
   }
@@ -341,6 +352,7 @@ html:not(.wait) .hero>:nth-child(3){animation-delay:1.06s}
     </header>
 
     <div class="hero">
+      <p class="mstat" aria-hidden="true"><i></i>Based in Indonesia</p>
       <h1>Most studios sell screens. <br>We sell fewer wrong decisions, <br>made before you write code.</h1>
       <p class="lede">A design studio from Indonesia. We test the idea with real users, shape the product around what they actually do, and hand your team files they can ship on Monday.</p>
       <div class="grid" aria-label="Teams we have worked with"><ul id="logos"><li><span class="client" role="img" aria-label="voila"><i style="--m:url(assets/clients/voila.svg);--w:65px"></i></span></li><li><span class="client" role="img" aria-label="Evomo"><i style="--m:url(assets/clients/evomo.svg);--w:66px"></i></span></li><li><span class="client" role="img" aria-label="YummyCorp"><i style="--m:url(assets/clients/yummycorp.svg);--w:105px"></i></span></li><li><span class="client" role="img" aria-label="Katadata"><i style="--m:url(assets/clients/katadata.svg);--w:117px"></i></span></li><li><span class="client" role="img" aria-label="Cahaya Jakarta Printing"><i style="--m:url(assets/clients/cahaya-jakarta-printing.svg);--w:75px"></i></span></li><li><span class="client" role="img" aria-label="KitaLabel"><i style="--m:url(assets/clients/kitalabel.svg);--w:80px"></i></span></li><li><span class="client" role="img" aria-label="Mengantar"><i style="--m:url(assets/clients/mengantar.svg);--w:113px"></i></span></li><li><a class="client you" href="#book" data-bookd>Your team <span>→</span></a></li></ul></div>
@@ -366,6 +378,7 @@ html:not(.wait) .hero>:nth-child(3){animation-delay:1.06s}
 
 <div class="tb" id="tb">
   <div class="seg" role="group" aria-label="Gallery view and navigation">
+    <a class="seg-home" href="./" id="seghome" aria-label="arcwork.studio home" aria-current="page"><span data-mk></span></a>
     <button type="button" data-v="parallax" aria-pressed="true" aria-label="Parallax"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="5.4" height="7.4" rx="1.4"/><rect x="8.6" y="2" width="5.4" height="4.4" rx="1.4"/><rect x="2" y="10.6" width="5.4" height="3.4" rx="1.4"/><rect x="8.6" y="7.6" width="5.4" height="6.4" rx="1.4"/></svg></button>
     <button type="button" data-v="plane" aria-pressed="false" aria-label="Plane"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 4.2v7.6L2.4 13.4V2.6l3.8 1.6Z"/><path d="M9.8 4.2v7.6l3.8 1.6V2.6L9.8 4.2Z"/><path d="M8 5v6"/></svg></button>
     <span class="seg-div" aria-hidden="true"></span>
@@ -520,6 +533,7 @@ const tbbook=$('tbbook'),totop=$('totop'),hdBtn=document.querySelector('.hd .btn
 const onScrollUI=()=>{if(desk.matches)return;totop.classList.toggle('show',scrollY>innerHeight*1.5)};
 new IntersectionObserver(([e])=>tbbook.classList.toggle('show',!e.isIntersecting)).observe(hdBtn);
 totop.addEventListener('click',()=>scrollTo({top:0,behavior:still?'auto':'smooth'}));
+$('seghome').addEventListener('click',e=>{e.preventDefault();if(view==='plane')setView('parallax');scrollTo({top:0,behavior:still?'auto':'smooth'})});
 
 /* ---------- plane: every piece on one endless surface you drag around ---------- */
 const plane=$('plane'),field=$('field'),K=8,GAP=16;
