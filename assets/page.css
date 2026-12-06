@@ -351,6 +351,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .cur.dk.big i{background:rgba(255,179,107,.16)}
 .cur.hide{opacity:0}
 
+/* mobile floating dock (matches homepage toolbar) */
+.mdock{position:fixed;bottom:24px;left:50%;translate:-50% 0;z-index:70;display:none;align-items:center;gap:8px;max-width:calc(100vw - 20px)}
+.mdock-seg{display:flex;align-items:center;gap:2px;padding:4px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:999px;box-shadow:0 0 0 .5px rgba(0,0,0,.09),0 8px 24px -8px rgba(0,0,0,.22)}
+.mdock-ic{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;color:rgba(0,0,0,.45);flex:none;transition:color .15s,background .15s}
+.mdock-ic:hover,.mdock-ic:focus-visible{color:#000;background:#efefef}
+.mdock-ic svg{width:16px;height:16px}
+.mdock-div{width:1px;height:16px;background:rgba(0,0,0,.1);margin:0 4px;flex:none}
+.mdock-nav{display:flex;align-items:center;gap:2px;padding-right:4px}
+.mdock-nav a{display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:-.01em;color:rgba(0,0,0,.58);white-space:nowrap;transition:color .15s,background .15s}
+.mdock-nav a:hover,.mdock-nav a:focus-visible{color:#000;background:#efefef}
+.mdock-nav a[aria-current=page]{background:#efefef;color:#000}
+.mdock-cta{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:999px;background:linear-gradient(to bottom,#000 42%,#1f1f1f);color:#fff;font:500 13px/16px var(--sans);letter-spacing:-.01em;white-space:nowrap;flex:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.26),0 0 0 .5px rgba(0,0,0,.7),0 2px 6px -1px rgba(0,0,0,.28);transition:transform .15s var(--ease)}
+.mdock-cta:active{transform:scale(.97)}
+
+@media (max-width:1023px){
+  .mdock{display:flex}
+  .foot{padding-bottom:96px}
+}
+
 @media (max-width:900px){
   .shead{grid-template-columns:1fr;gap:16px;margin-bottom:48px}
   .snum{padding-top:0}
@@ -388,6 +407,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   .next{padding:30px 26px}
   .fbar{justify-content:center;text-align:center}
   .flinks{justify-content:center}
+  .mdock{bottom:18px;gap:6px}
+  .mdock-nav a{padding:0 8px;font-size:12.5px}
+  .mdock-cta{padding:0 13px;font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

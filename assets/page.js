@@ -437,4 +437,29 @@
     };
     requestAnimationFrame(loop);
   }
+
+  /* 16. Mobile floating dock (consistent with homepage toolbar) */
+  if (!document.querySelector('.mdock')) {
+    const file = (location.pathname.split('/').pop() || '').toLowerCase();
+    const active = file === 'work.html' ? 'work'
+      : file === 'studio.html' ? 'studio'
+      : file.startsWith('journal') ? 'journal'
+      : '';
+    const dock = document.createElement('div');
+    dock.className = 'mdock';
+    dock.setAttribute('aria-label', 'Quick navigation');
+    dock.innerHTML = `
+      <div class="mdock-seg">
+        <a class="mdock-ic" href="./" aria-label="Home gallery"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="5.4" height="7.4" rx="1.4"/><rect x="8.6" y="2" width="5.4" height="4.4" rx="1.4"/><rect x="2" y="10.6" width="5.4" height="3.4" rx="1.4"/><rect x="8.6" y="7.6" width="5.4" height="6.4" rx="1.4"/></svg></a>
+        <a class="mdock-ic" href="./#plane" aria-label="Plane view"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 4.2v7.6L2.4 13.4V2.6l3.8 1.6Z"/><path d="M9.8 4.2v7.6l3.8 1.6V2.6L9.8 4.2Z"/><path d="M8 5v6"/></svg></a>
+        <span class="mdock-div" aria-hidden="true"></span>
+        <nav class="mdock-nav" aria-label="Site">
+          <a href="work.html"${active === 'work' ? ' aria-current="page"' : ''}>Work</a>
+          <a href="studio.html"${active === 'studio' ? ' aria-current="page"' : ''}>Studio</a>
+          <a href="journal.html"${active === 'journal' ? ' aria-current="page"' : ''}>Journal</a>
+        </nav>
+      </div>
+      <a class="mdock-cta" href="index.html#book">Book a call</a>`;
+    document.body.appendChild(dock);
+  }
 })();

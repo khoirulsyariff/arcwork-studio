@@ -617,7 +617,7 @@ if(location.hash==='#book')openBk();
 /* LOCAL ONLY: placeholders/calyptus holds reference images from calyptus.work. Never publish them.
    Without that folder the page shows empty grey cards, the same shape the real work will fill. */
 const fallback=()=>Array.from({length:40},(_,i)=>({f:'',t:'Work coming soon',c:'',a:[1.33,1.78,.8,1.2,1][i%5]}));
-fetch('placeholders/calyptus/items.json').then(r=>r.ok?r.json():Promise.reject()).then(l=>{items=l.map(x=>({f:x.f,t:x.t,c:x.c,a:+x.a||1.33}))}).catch(()=>{items=fallback()}).finally(render);
+fetch('placeholders/calyptus/items.json').then(r=>r.ok?r.json():Promise.reject()).then(l=>{items=l.map(x=>({f:x.f,t:x.t,c:x.c,a:+x.a||1.33}))}).catch(()=>{items=fallback()}).finally(()=>{render();if(location.hash==='#plane')setView('plane')});
 }
 </script>
 </body>
