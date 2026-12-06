@@ -113,8 +113,8 @@ html:not(.wait) .foot>.fstat{animation-delay:.32s}
 .tb .btn{height:40px;padding:0 18px;font-size:14px;display:none;opacity:0;translate:0 8px;transition:opacity .3s,translate .3s var(--ease)}
 .tb .btn:not(.show){position:absolute;left:100%;pointer-events:none}
 .tb .btn.show{opacity:1;translate:0 0}
-.totop{position:fixed;top:16px;left:50%;translate:-50% -90px;z-index:70;display:none;align-items:center;gap:6px;height:36px;padding:0 14px 0 12px;border-radius:999px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 .5px rgba(0,0,0,.09),0 8px 24px -8px rgba(0,0,0,.22);font-size:13px;font-weight:500;transition:translate .4s var(--ease)}
-.totop.show{translate:-50% 0}
+.totop{position:fixed;bottom:78px;left:50%;translate:-50% 16px;opacity:0;pointer-events:none;z-index:70;display:none;align-items:center;gap:6px;height:36px;padding:0 14px 0 12px;border-radius:999px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 .5px rgba(0,0,0,.09),0 8px 24px -8px rgba(0,0,0,.22);font-size:13px;font-weight:500;transition:translate .4s var(--ease),opacity .3s var(--ease)}
+.totop.show{translate:-50% 0;opacity:1;pointer-events:auto}
 .totop svg{width:14px;height:14px}
 
 /* plane */
@@ -232,6 +232,7 @@ button.day[aria-pressed=true]{background:#fff;color:#000}
   .cols{flex-direction:column;gap:0}
   .col:empty{display:none}
   .tb{bottom:18px;gap:6px}
+  .totop{bottom:68px}
   .seg-nav a{padding:0 8px;font-size:12.5px}
   .tb .btn{padding:0 13px;font-size:12.5px}
   .bkp,.bkp.slots{grid-template-columns:1fr;width:calc(100vw - 24px);min-height:0;max-height:calc(100dvh - 90px);overflow-y:auto}
@@ -542,7 +543,7 @@ const setView=v=>{if(v===view)return;view=v;
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   if(v==='plane'){savedY=scrollY;const r=desk.matches?right.getBoundingClientRect().left:0;plane.style.setProperty('--from',r+'px');
     sizePlane();px=18;py=0;drawPlane();document.documentElement.style.overflow='hidden';
-    requestAnimationFrame(()=>requestAnimationFrame(()=>plane.classList.add('open')));tbbook.classList.remove('show')}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>plane.classList.add('open')));tbbook.classList.remove('show');totop.classList.remove('show')}
   else{plane.style.setProperty('--from',(desk.matches?right.getBoundingClientRect().left:0)+'px');plane.classList.remove('open');document.documentElement.style.overflow='';scrollTo(0,savedY);place()}
   placeTb()};
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
