@@ -65,6 +65,7 @@ h1 br:first-of-type{display:inline}
 .grid li::before,.grid li::after{content:"";position:absolute;pointer-events:none}
 .grid li::before{top:0;bottom:0;right:-.5px;border-right:1px dashed var(--div)}
 .grid li::after{left:0;right:0;bottom:-.5px;border-bottom:1px dashed var(--div)}
+.grid li.dup{display:none}
 .logo{height:54px;display:flex;align-items:center;justify-content:center;gap:6px;color:#b9b9b9;font:600 12px/1 var(--sans);letter-spacing:-.01em;transition:color .12s;user-select:none}
 .logo svg{width:14px;height:14px;flex:none}
 .logo:hover{color:#000}
@@ -222,11 +223,17 @@ button.day[aria-pressed=true]{background:#fff;color:#000}
   .hd{padding:20px 16px 0 20px}
   .icons{margin-right:4px}
   .hero{padding:44px 20px 32px;gap:20px}
-  .grid{margin-right:0}
+  .grid{margin:4px -20px 0;padding:8px 0;border-top:1px dashed var(--div);border-bottom:1px dashed var(--div);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .grid ul{display:flex;align-items:center;width:max-content;margin:0;animation:logoMarquee 22s linear infinite;will-change:transform}
+  .grid:hover ul,.grid:active ul{animation-play-state:paused}
+  .grid li{flex:none}
+  .grid li.dup{display:block}
+  .grid li::before,.grid li::after{display:none}
+  .client{height:42px;padding:0 22px}
+  .client i{width:min(var(--w),96px)}
+  @keyframes logoMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
   h1{font-size:24px;line-height:1.15;margin-right:0}
   .lede{line-height:24px;padding-right:0}
-  .grid ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .client{height:58px}
   .foot{margin-top:12px}
   .foot{padding:0 20px 8px;justify-content:center}
   .cols{flex-direction:column;gap:0}
@@ -244,6 +251,7 @@ button.day[aria-pressed=true]{background:#fff;color:#000}
 }
 @media (prefers-reduced-motion:reduce){
   .card.enter,.hero>*{animation:none!important}
+  .grid ul{animation:none!important}
   .intro{display:none!important}
   }
 html.wait .hero,html.wait .foot{visibility:hidden}
@@ -416,6 +424,8 @@ const mark=(c,d)=>{const id='mk'+(++mid);return `<svg class="mk" viewBox="0 0 10
 document.querySelectorAll('[data-mk]').forEach(el=>el.outerHTML=mark(el.dataset.mk==='b'?'#fff':'#2340ff','#ffb36b'));
 
 document.addEventListener('click',e=>{const a=e.target.closest('[data-bookd]');if(a){e.preventDefault();openBk()}});
+const logoList=$('logos');
+if(logoList){[...logoList.children].forEach(li=>{const c=li.cloneNode(true);c.classList.add('dup');c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(a=>a.tabIndex=-1);logoList.append(c)})}
 
 document.documentElement.classList.remove('wait');
 /* first-load Arc logo portal & smooth exit to inner pages */
