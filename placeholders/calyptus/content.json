@@ -1,0 +1,226 @@
+{
+ "_note": "LOCAL REFERENCE ONLY. Copy, client logos and investor logos belong to calyptus.work and its clients. Replace with arcwork.studio's own before publishing anywhere.",
+ "footnote": "Founded by top firms alumni. Backed by leading investors & accelerators.",
+ "clients": [
+  {
+   "name": "Polyester",
+   "href": "https://polyester.com/",
+   "mono": "logos/polyester.svg",
+   "color": "logos/colored/polyester.svg"
+  },
+  {
+   "name": "Zellify",
+   "href": "https://www.zellify.app/",
+   "mono": "logos/zellify.svg",
+   "color": "logos/colored/zellify.svg"
+  },
+  {
+   "name": "Profound",
+   "href": "https://www.tryprofound.com/",
+   "mono": "logos/profound.svg",
+   "color": "logos/colored/profound.webp"
+  },
+  {
+   "name": "Zipper",
+   "href": "https://zipper.trade/",
+   "mono": "logos/zipper.svg",
+   "color": "logos/colored/zipper.svg"
+  },
+  {
+   "name": "Fabric",
+   "href": "",
+   "mono": "logos/fabric.svg",
+   "color": "logos/colored/fabric.svg"
+  },
+  {
+   "name": "Robin Markets",
+   "href": "https://robin.markets/",
+   "mono": "logos/robin-markets.svg",
+   "color": "logos/colored/robin-markets.svg"
+  },
+  {
+   "name": "NewDays",
+   "href": "https://www.newdays.ai/",
+   "mono": "logos/newdays.svg",
+   "color": "logos/colored/newdays.svg"
+  },
+  {
+   "name": "Tank",
+   "href": "https://www.tankpayments.com/",
+   "mono": "logos/tank.svg",
+   "color": "logos/colored/tank.svg"
+  },
+  {
+   "name": "Vaulet",
+   "href": "https://x.com/VauletApp",
+   "mono": "logos/vaulet.svg",
+   "color": "logos/colored/vaulet.svg"
+  },
+  {
+   "name": "Unilite",
+   "href": "https://www.linkedin.com/company/unilite/",
+   "mono": "logos/unilite.svg",
+   "color": "logos/colored/unilite.svg"
+  },
+  {
+   "name": "The Hidden Jams",
+   "href": "https://thehiddenjams.org/",
+   "mono": "logos/the-hidden-jams.svg",
+   "color": "logos/colored/the-hidden-jams.svg"
+  },
+  {
+   "name": "Typedream",
+   "href": "https://typedream.com/",
+   "mono": "logos/typedream.svg",
+   "color": "logos/colored/typedream.webp"
+  },
+  {
+   "name": "Dynamic",
+   "href": "",
+   "mono": "logos/dynamic.svg",
+   "color": "logos/colored/dynamic.webp"
+  },
+  {
+   "name": "DreamOS",
+   "href": "https://dream.trade/",
+   "mono": "logos/dreamos.svg",
+   "color": "logos/colored/dreamos.svg"
+  },
+  {
+   "name": "Paylater Travel",
+   "href": "https://www.paylatertravel.com/",
+   "mono": "logos/paylater-travel.svg",
+   "color": "logos/colored/paylater-travel.svg"
+  },
+  {
+   "name": "nodaFi",
+   "href": "https://www.nodafi.com/",
+   "mono": "logos/nodafi.svg",
+   "color": "logos/colored/nodafi.webp"
+  },
+  {
+   "name": "EasyBee AI",
+   "href": "https://www.easybee.ai/",
+   "mono": "logos/easybee-ai.svg",
+   "color": "logos/colored/easybee-ai.webp"
+  },
+  {
+   "name": "Oxkem",
+   "href": "https://www.oxkem.com/",
+   "mono": "logos/oxkem.svg",
+   "color": "logos/colored/oxkem.webp"
+  },
+  {
+   "name": "Katalis",
+   "href": "https://katalis.ai/",
+   "mono": "logos/katalis.svg",
+   "color": "logos/colored/katalis.svg"
+  },
+  {
+   "name": "Datagram",
+   "href": "",
+   "mono": "logos/datagram.svg",
+   "color": "logos/colored/datagram.webp"
+  },
+  {
+   "name": "Zeew",
+   "href": "https://zeew.eu/",
+   "mono": "logos/zeew.svg",
+   "color": "logos/colored/zeew.webp"
+  },
+  {
+   "name": "Walturn",
+   "href": "https://www.walturn.com/",
+   "mono": "logos/walturn.svg",
+   "color": "logos/colored/walturn.webp"
+  },
+  {
+   "name": "Blocks",
+   "href": "",
+   "mono": "logos/blocks.svg",
+   "color": "logos/colored/blocks.svg"
+  },
+  {
+   "name": "Heep",
+   "href": "https://www.linkedin.com/company/heephq/",
+   "mono": "logos/heep.svg",
+   "color": "logos/colored/heep.svg"
+  },
+  {
+   "name": "Inkflow",
+   "href": "",
+   "mono": "logos/inkflow.svg",
+   "color": "logos/colored/inkflow.webp"
+  }
+ ],
+ "investors": [
+  {
+   "name": "Animoca Brands",
+   "src": "investors/animoca-brands.svg"
+  },
+  {
+   "name": "FJ Labs",
+   "src": "investors/fj-labs.svg"
+  },
+  {
+   "name": "Google",
+   "src": "investors/google.svg"
+  },
+  {
+   "name": "J.P. Morgan",
+   "src": "investors/jpmorgan.svg"
+  },
+  {
+   "name": "Madrona",
+   "src": "investors/madrona.svg"
+  },
+  {
+   "name": "Amazon",
+   "src": "investors/amazon.svg"
+  },
+  {
+   "name": "Sequoia",
+   "src": "investors/sequoia.svg"
+  },
+  {
+   "name": "Y Combinator",
+   "src": "investors/y-combinator.svg"
+  },
+  {
+   "name": "HP",
+   "src": "investors/hp-logo.svg"
+  },
+  {
+   "name": "EduSpaze",
+   "src": "investors/eduspaze.svg"
+  },
+  {
+   "name": "Fabric",
+   "src": "investors/fabric.svg"
+  },
+  {
+   "name": "Skrice",
+   "src": "investors/skrice.svg"
+  },
+  {
+   "name": "Puma",
+   "src": "investors/puma.svg"
+  },
+  {
+   "name": "Connect",
+   "src": "investors/connect.svg"
+  },
+  {
+   "name": "PrizePicks",
+   "src": "investors/prizepicks.svg"
+  },
+  {
+   "name": "Base10",
+   "src": "investors/base10.svg"
+  },
+  {
+   "name": "General Catalyst",
+   "src": "investors/general-catalyst.svg"
+  }
+ ]
+}
